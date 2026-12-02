@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf" content="{{ csrf_token }}">
+  <title>OdontoAgenda — Entrar</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-body">
+  <main class="login-card">
+    <div class="marca">
+      <span class="marca-icone">🦷</span>
+      <h1>OdontoAgenda</h1>
+      <p>Agenda de contatos e gestão da clínica</p>
+    </div>
+
+    {% if registro %}
+    <div class="abas" role="tablist">
+      <button class="aba ativa" data-modo="entrar" role="tab">Entrar</button>
+      <button class="aba" data-modo="criar" role="tab">Criar conta</button>
+    </div>
+    {% endif %}
+
+    <form id="form-login" novalidate>
+      <label class="campo campo-nome" hidden>
+        <span>Seu nome</span>
+        <input type="text" name="nome" autocomplete="name" maxlength="100">
+      </label>
+      <label class="campo">
+        <span>E-mail</span>
+        <input type="email" name="email" autocomplete="username" required autofocus>
+      </label>
+      <label class="campo">
+        <span>Senha</span>
+        <div class="senha-wrap">
+          <input type="password" name="senha" autocomplete="current-password" required>
+          <button type="button" class="ver-senha" aria-label="Mostrar ou ocultar senha">👁</button>
+        </div>
+        <small class="dica-senha" hidden>Mínimo de 8 caracteres.</small>
+      </label>
+      <p class="erro-form" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primario btn-grande">Entrar</button>
+    </form>
+  </main>
+  <script src="/static/login.js"></script>
+</body>
+</html>

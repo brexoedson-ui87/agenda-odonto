@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: odontoagenda
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT 'app:create_app()'
+    healthCheckPath: /login
+    disk:
+      name: odontoagenda-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_PATH
+        value: /var/data/odontoagenda.db
+      - key: SECRET_KEY
+        generateValue: true
+      - key: MODULO_CLINICA
+        value: "1"
+      - key: HTTPS
+        value: "1"

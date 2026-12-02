@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf" content="{{ csrf_token }}">
+  <title>OdontoAgenda</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-clinica="{{ 1 if clinica else 0 }}">
+  <aside class="lateral">
+    <div class="lateral-marca"><span>🦷</span> OdontoAgenda</div>
+    <nav id="menu">
+      <a href="#inicio" data-v="inicio"><i>🏠</i><span>Início</span></a>
+      <a href="#agenda" data-v="agenda"><i>📅</i><span>Agenda</span></a>
+      <a href="#contatos" data-v="contatos"><i>👥</i><span>Contatos</span></a>
+      {% if clinica %}
+      <a href="#pacientes" data-v="pacientes"><i>🩺</i><span>Pacientes</span></a>
+      <a href="#procedimentos" data-v="procedimentos"><i>💲</i><span>Procedimentos</span></a>
+      {% endif %}
+    </nav>
+    <div class="lateral-rodape">
+      <div class="usuario" title="{{ usuario }}">{{ usuario }}</div>
+      <button id="btn-sair" class="btn btn-leve">Sair</button>
+    </div>
+  </aside>
+
+  <main id="conteudo" class="conteudo" aria-live="polite"></main>
+
+  <div id="modal-fundo" class="modal-fundo" hidden>
+    <div class="modal" role="dialog" aria-modal="true" id="modal"></div>
+  </div>
+  <div id="avisos" class="avisos" aria-live="assertive"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
